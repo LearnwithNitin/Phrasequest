@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>/* GoatCounter event helper */function gcEvent(p,t){try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:p,title:t||p,event:true})}catch(e){}}</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PhraseQuest · LearnwithNitin</title>
@@ -967,7 +969,7 @@ function makeQ(mode,b){
  if(mode==='cp'){const o=[{t:b.gap.a,ok:1}].concat(b.gap.w.map(w=>({t:w,why:`“${w}” is not part of this expression.`})));return {b,lab:'Complete the Phrase · Choose the missing word',title:esc(b.gap.q).replace('___','<span class="hl">_____</span>'),raw:1,opts:shuffle(o)}}
  if(mode==='sp'){const o=[{t:b.bad,ok:1}].concat(distract(b,3,x=>({t:x.x,why:'This sentence is correct.'})));return {b,lab:'Spot the Mistake · Which sentence is wrong?',title:'Find the sentence with the mistake',opts:shuffle(o)}}
  const o=[{t:b.chat.good,ok:1}].concat(b.chat.bad.map(x=>({t:x,why:'This reply doesn’t fit what your friend said.'})));return {b,lab:'Conversation Challenge · Choose the best reply',title:'Your friend says:',chat:b.chat.them,opts:shuffle(o)}}
-function startRound(mode,first){let p=poolFor(S.grade);if(first){p=[byId[first]].concat(p.filter(x=>x.id!==first))}
+function startRound(mode,first){gcEvent('phrasequest-started','PhraseQuest round started');let p=poolFor(S.grade);if(first){p=[byId[first]].concat(p.filter(x=>x.id!==first))}
  p=p.slice(0,10);if(!first)p=shuffle(p);R={mode,qs:p.map(b=>makeQ(mode,b)),i:0,pick:null,res:[],xp0:S.xp};closeSheet();if(cur()!=='play')location.hash='play';else render()}
 function vPlay(){if(R)return R.i>=R.qs.length?vSummary():vQuestion();
  return `<div class="sec-h"><div><p class="crumb">PhraseQuest · LearnwithNitin</p><h1 style="margin:0">Play Challenges</h1><p class="muted">Five ways to learn. Each round has 10 questions at your Grade ${S.grade||6} level, with an explanation after every answer.</p></div></div>
@@ -990,7 +992,7 @@ function vQuestion(){const q=R.qs[R.i],m=MODES.find(x=>x.id===R.mode),ans=R.pick
  ${fb}</div></section></div>`}
 function answer(k){if(R.pick!==null)return;const q=R.qs[R.i];R.pick=k;const ok=!!q.opts[k].ok;R.res.push(ok);R.cheer=CHEERS[Math.floor(Math.random()*CHEERS.length)];record(q.b.id,ok);render();const f=$('#fb');if(f){f.focus({preventScroll:true});f.scrollIntoView({behavior:'smooth',block:'nearest'})}}
 function next(){R.i++;R.pick=null;if(R.i>=R.qs.length)finishRound();render();window.scrollTo(0,0)}
-function finishRound(){const sc=R.res.filter(Boolean).length,m=S.modes[R.mode]||(S.modes[R.mode]={played:0,best:0,right:0,total:0});m.played++;m.best=Math.max(m.best,sc);m.right+=sc;m.total+=R.qs.length;addXP(20);
+function finishRound(){gcEvent('phrasequest-completed','PhraseQuest round completed');const sc=R.res.filter(Boolean).length,m=S.modes[R.mode]||(S.modes[R.mode]={played:0,best:0,right:0,total:0});m.played++;m.best=Math.max(m.best,sc);m.right+=sc;m.total+=R.qs.length;addXP(20);
  if(R.mode==='md')earn('md');if(R.mode==='sm')earn('sm');if(sc===R.qs.length)earn('sharp');checkBadges();save()}
 function vSummary(){const sc=R.res.filter(Boolean).length,n=R.qs.length,m=MODES.find(x=>x.id===R.mode);
  const msg=sc===n?'A perfect round. Outstanding!':sc>=7?'Great work! You really understand these.':sc>=4?'Good effort! Review the ones you missed and try again.':'Every mistake is a lesson. Read the explanations and play again.';
@@ -1128,5 +1130,7 @@ const yr=$('#yr');if(yr)yr.textContent=new Date().getFullYear();
 setHindi();checkBadges();route();
 }
 </script>
+<script data-goatcounter="https://learnwithnitin.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
