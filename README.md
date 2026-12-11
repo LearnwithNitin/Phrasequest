@@ -16,7 +16,7 @@ PhraseQuest is a free English idioms and phrases game for students in **Grades 6
 ## Use it
 Open `index.html` in any modern browser. Everything is in that one file (logo and fonts included), so it also works **offline** once saved.
 
-No sign-up. No ads. No data collected. Progress is saved only on the student's own device.
+No sign-up. No ads. No personal data collected; visits are counted anonymously. Progress is saved only on the student's own device.
 
 ## About Nitin
 **Hi, I'm Nitin!** I believe every child can be smarter, not by memorising more, but by **thinking for themselves**. LearnwithNitin is where kids build the skills that matter for life: **independent thinking, critical thinking, self-awareness and confidence**.
